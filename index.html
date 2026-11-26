@@ -18,7 +18,6 @@
       position: relative;
     }
 
-    /* توهج رومانسي بالخلفية */
     body::before {
       content: "";
       position: fixed;
@@ -233,7 +232,7 @@
       text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
     }
 
-    /* الورد المتطاير وبتلات الجوري */
+    /* الورد المتطاير */
     .floating-rose {
       position: fixed;
       top: -40px;
@@ -244,19 +243,11 @@
     }
 
     @keyframes swayFall {
-      0% {
-        transform: translateY(-40px) translateX(0px) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
       10% { opacity: 1; }
-      50% {
-        transform: translateY(50vh) translateX(35px) rotate(180deg);
-      }
+      50% { transform: translateY(50vh) translateX(35px) rotate(180deg); }
       90% { opacity: 1; }
-      100% {
-        transform: translateY(108vh) translateX(-25px) rotate(360deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(108vh) translateX(-25px) rotate(360deg); opacity: 0; }
     }
 
     @media (max-width: 500px) {
@@ -270,15 +261,16 @@
   <!-- حاوية الورد المتطاير -->
   <div id="roses-container"></div>
 
-  <!-- زر الموسيقى -->
-  <button id="music-btn" class="music-btn">🎵 تشغيل الموسيقى</button>
+  <!-- ملف أغنية ما أعوفك حبيبي -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <button id="music-btn" class="music-btn">🎵 ما أعوفك حبيبي</button>
 
   <!-- شاشة الترحيب وصندوق الهدية -->
   <section id="intro-section">
     <div class="glass-card center-content" style="margin-top: 12vh;">
       <p class="subtitle">إلى أغلى إنسانة بحياتي...</p>
       <h1>مياري ❤️</h1>
-      <p class="hint">اضغطي على صندوق الهدية حتى تفتحيه 🌹</p>
+      <p class="hint">اضغطي على صندوق الهدية حتى تفتحيه وتسمعين أغنيتنا 🌹</p>
 
       <div id="gift-box" class="gift-box">
         <div class="lid"></div>
@@ -298,7 +290,7 @@
         مياري حبيبتي...<br>
         من يوم <strong>2 / 10 / 2026</strong>، الدنيا كلها صارت أحلى بعيوني. هذا التاريخ مو مجرد رقم يمر، هذا اليوم اللي انكتبلي بيه أحلى قدر وأجمل صدفة بحياتي.<br><br>
         وجودج يمي هو أماني وراحتي، وضحكتج هي السبب اللي يخليني أنسى كل تعب اليوم. سويت هذا الموقع البسيط بس حتى أذكرج بكل لحظة تمر إنّي محظوظ بيج، وإنّج أغلى من روحي عليّ.<br><br>
-        كل يوم وياج هو عيد جديد، وأتمنى تبقين يمي وسندي طول العمر. أحبج هواية يا مياري ❤️
+        ما أعوفج يا مياري لو شيصير، كل يوم وياج هو عيد جديد. أحبج هواية ❤️
       </p>
     </section>
 
@@ -341,7 +333,7 @@
     <!-- مفاجأة أخيرة -->
     <section class="glass-card center-content">
       <button id="surprise-btn" class="action-btn">اضغطي هنا لمفاجأة أخيرة 🎁</button>
-      <p id="final-msg" class="final-msg hidden">أحبج يا مياري اليوم، وباجر، ولآخر العمر 🌹❤️</p>
+      <p id="final-msg" class="final-msg hidden">ما أعوفج حبيبي... أحبج يا مياري لآخر العمر 🌹❤️</p>
     </section>
 
   </main>
@@ -349,7 +341,11 @@
   <script>
     const START_DATE = "2026-10-02T00:00:00";
 
-    // فتح صندوق الهدية
+    const bgMusic = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    let isPlaying = false;
+
+    // فتح صندوق الهدية وتشغيل أغنية ما أعوفك حبيبي تلقائياً
     const giftBox = document.getElementById("gift-box");
     const introSection = document.getElementById("intro-section");
     const mainContent = document.getElementById("main-content");
@@ -357,10 +353,29 @@
     giftBox.addEventListener("click", () => {
       giftBox.classList.add("open");
       burstRoses();
+
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "⏸️ إيقاف الأغنية";
+      }).catch(() => {});
+
       setTimeout(() => {
         introSection.style.display = "none";
         mainContent.classList.remove("hidden");
       }, 850);
+    });
+
+    // التحكم اليدوي بالأغنية
+    musicBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play();
+        isPlaying = true;
+        musicBtn.textContent = "⏸️ إيقاف الأغنية";
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🎵 ما أعوفك حبيبي";
+      }
     });
 
     // عداد أيام الحب
@@ -409,37 +424,6 @@
         setTimeout(createRose, i * 45);
       }
     }
-
-    // موسيقى بيانو هادئة
-    let audioCtx, isPlaying = false, musicInterval;
-    const musicBtn = document.getElementById("music-btn");
-
-    musicBtn.addEventListener("click", () => {
-      if (!isPlaying) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
-        let step = 0;
-        musicInterval = setInterval(() => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = notes[step % notes.length];
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 1.2);
-          step++;
-        }, 650);
-        isPlaying = true;
-        musicBtn.textContent = "⏸️ إيقاف الموسيقى";
-      } else {
-        clearInterval(musicInterval);
-        isPlaying = false;
-        musicBtn.textContent = "🎵 تشغيل الموسيقى";
-      }
-    });
   </script>
 </body>
 </html>
