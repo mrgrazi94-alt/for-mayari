@@ -66,7 +66,6 @@
     .subtitle { color: #ffd6e0; font-size: 1.25rem; }
     .hint { color: #ffccd5; font-size: 1rem; margin-bottom: 30px; opacity: 0.9; }
 
-    /* صندوق الهدية */
     .gift-box {
       position: relative;
       width: 130px;
@@ -115,7 +114,6 @@
       50% { transform: translateY(-12px); }
     }
 
-    /* رسالة الحب */
     .letter-text {
       font-family: 'Amiri', serif;
       font-size: 1.5rem;
@@ -124,7 +122,6 @@
       color: #fff5f8;
     }
 
-    /* عداد الوقت */
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -146,7 +143,6 @@
       color: #ff8fa3;
     }
 
-    /* البطاقات القابلة للقلب */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -193,7 +189,6 @@
       line-height: 1.6;
     }
 
-    /* الأزرار */
     .action-btn, .music-btn {
       background: linear-gradient(135deg, #ff4d6d, #c9184a);
       color: white;
@@ -232,18 +227,6 @@
       text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
     }
 
-    /* مشغل يوتيوب مخفي للصوت فقط */
-    #yt-player-wrapper {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-    }
-
-    /* الورد المتطاير */
     .floating-rose {
       position: fixed;
       top: -40px;
@@ -269,18 +252,11 @@
 </head>
 <body>
 
-  <!-- حاوية الورد المتطاير -->
   <div id="roses-container"></div>
 
-  <!-- مشغل يوتيوب المخفي -->
-  <div id="yt-player-wrapper">
-    <div id="youtube-player"></div>
-  </div>
-
-  <!-- زر الأغنية -->
+  <audio id="bg-music" src="./song.mp3" loop preload="auto"></audio>
   <button id="music-btn" class="music-btn">🎵 ما أعوفك حبيبي</button>
 
-  <!-- شاشة الترحيب وصندوق الهدية -->
   <section id="intro-section">
     <div class="glass-card center-content" style="margin-top: 12vh;">
       <p class="subtitle">إلى أغلى إنسانة بحياتي...</p>
@@ -295,21 +271,18 @@
     </div>
   </section>
 
-  <!-- محتوى الهدية -->
   <main id="main-content" class="hidden">
 
-    <!-- رسالة الحب -->
     <section class="glass-card">
       <h2>رسالة من القلب إلى مياري 💌</h2>
       <p class="letter-text">
         مياري حبيبتي...<br>
         من يوم <strong>2 / 10 / 2026</strong>، الدنيا كلها صارت أحلى بعيوني. هذا التاريخ مو مجرد رقم يمر، هذا اليوم اللي انكتبلي بيه أحلى قدر وأجمل صدفة بحياتي.<br><br>
-        وجودج يمي هو أماني وراحتي، وضحكتج هي السبب اللي يخليني أنسى كل تعب اليوم. كل لحظة تمر إنّي محظوظ بيج، وإنّج أغلى من روحي عليّ.<br><br>
+        وجودج يمي هو أماني وراحتي، وضحكتج هي السبب اللي يخليني أنسى كل تعب اليوم. سويت هذا الموقع البسيط بس حتى أذكرج بكل لحظة تمر إنّي محظوظ بيج، وإنّج أغلى من روحي عليّ.<br><br>
         ما أعوفج يا مياري لو شيصير، كل يوم وياج هو عيد جديد. أحبج هواية ❤️
       </p>
     </section>
 
-    <!-- عداد أيام الحب -->
     <section class="glass-card">
       <h2>من يوم 2/10/2026 وإحنا سوية... ⏳</h2>
       <div class="counter-grid">
@@ -320,7 +293,6 @@
       </div>
     </section>
 
-    <!-- بطاقات أسباب حبي إلج -->
     <section class="glass-card">
       <h2>ليش أحبج يا مياري؟ (اضغطي على البطاقات) 🌹</h2>
       <div class="cards-grid">
@@ -345,7 +317,6 @@
       </div>
     </section>
 
-    <!-- مفاجأة أخيرة -->
     <section class="glass-card center-content">
       <button id="surprise-btn" class="action-btn">اضغطي هنا لمفاجأة أخيرة 🎁</button>
       <p id="final-msg" class="final-msg hidden">ما أعوفج حبيبي... أحبج يا مياري لآخر العمر 🌹❤️</p>
@@ -353,44 +324,13 @@
 
   </main>
 
-  <!-- تحميل مكتبة YouTube IFrame API -->
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const START_DATE = "2026-10-02T00:00:00";
-    const VIDEO_ID = "EvwoZ_2A3ZQ"; // رابط أغنية ما أعوفك - سيف العراقي
 
-    let player;
-    let isPlaying = false;
+    const bgMusic = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
+    let isPlaying = false;
 
-    // تهيئة مشغل يوتيوب
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player("youtube-player", {
-        height: "1",
-        width: "1",
-        videoId: VIDEO_ID,
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          loop: 1,
-          playlist: VIDEO_ID,
-          playsinline: 1
-        },
-        events: {
-          onStateChange: (event) => {
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              musicBtn.textContent = "⏸️ إيقاف الأغنية";
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              isPlaying = false;
-              musicBtn.textContent = "🎵 ما أعوفك حبيبي";
-            }
-          }
-        }
-      });
-    }
-
-    // فتح صندوق الهدية وتشغيل الأغنية تلقائياً
     const giftBox = document.getElementById("gift-box");
     const introSection = document.getElementById("intro-section");
     const mainContent = document.getElementById("main-content");
@@ -399,10 +339,10 @@
       giftBox.classList.add("open");
       burstRoses();
 
-      if (player && typeof player.playVideo === "function") {
-        player.setVolume(100);
-        player.playVideo();
-      }
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "⏸️ إيقاف الأغنية";
+      }).catch(() => {});
 
       setTimeout(() => {
         introSection.style.display = "none";
@@ -410,17 +350,18 @@
       }, 850);
     });
 
-    // التحكم اليدوي بزر الأغنية
     musicBtn.addEventListener("click", () => {
-      if (!player || typeof player.playVideo !== "function") return;
       if (!isPlaying) {
-        player.playVideo();
+        bgMusic.play();
+        isPlaying = true;
+        musicBtn.textContent = "⏸️ إيقاف الأغنية";
       } else {
-        player.pauseVideo();
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🎵 ما أعوفك حبيبي";
       }
     });
 
-    // عداد أيام الحب
     function updateCounter() {
       const start = new Date(START_DATE).getTime();
       const now = new Date().getTime();
@@ -436,14 +377,12 @@
     setInterval(updateCounter, 1000);
     updateCounter();
 
-    // المفاجأة الأخيرة
     document.getElementById("surprise-btn").addEventListener("click", function () {
       this.style.display = "none";
       document.getElementById("final-msg").classList.remove("hidden");
       burstRoses();
     });
 
-    // توليد الورد المتطاير
     const rosesContainer = document.getElementById("roses-container");
     const items = ["🌹", "🌸", "🌺", "🌷", "❤️", "💖", "🥀"];
 
