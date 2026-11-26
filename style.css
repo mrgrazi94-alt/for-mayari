@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: radial-gradient(circle at top, #2b0a1d, #12040c 80%);
+  color: #fff0f5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* البطاقات الزجاجية */
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 182, 193, 0.25);
+  border-radius: 24px;
+  padding: 35px 25px;
+  max-width: 700px;
+  margin: 25px auto;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.center-content {
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.8rem;
+  color: #ff758f;
+  margin: 10px 0;
+}
+
+h2 {
+  text-align: center;
+  color: #ffb3c1;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: #ffd6e0;
+  font-size: 1.2rem;
+}
+
+.hint {
+  color: #e0aaff;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+/* صندوق الهدية */
+.gift-box {
+  position: relative;
+  width: 120px;
+  height: 100px;
+  margin: 40px auto 10px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+.gift-box .box {
+  width: 120px;
+  height: 85px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border-radius: 0 0 12px 12px;
+  position: absolute;
+  bottom: 0;
+}
+
+.gift-box .lid {
+  width: 134px;
+  height: 28px;
+  background: linear-gradient(135deg, #ff758f, #ff4d6d);
+  border-radius: 8px;
+  position: absolute;
+  top: -5px;
+  left: -7px;
+  z-index: 2;
+  transition: transform 0.6s ease;
+}
+
+.gift-box .ribbon {
+  width: 24px;
+  height: 100%;
+  background: #ffd166;
+  position: absolute;
+  left: 48px;
+  z-index: 3;
+}
+
+.gift-box.open .lid {
+  transform: translateY(-45px) rotate(-15deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* رسالة الحب */
+.letter-text {
+  font-family: 'Amiri', serif;
+  font-size: 1.45rem;
+  line-height: 2;
+  text-align: center;
+  color: #fff5f8;
+}
+
+/* عداد الوقت */
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+
+.counter-box {
+  background: rgba(255, 77, 109, 0.15);
+  border: 1px solid rgba(255, 117, 143, 0.3);
+  border-radius: 16px;
+  padding: 15px 5px;
+}
+
+.counter-box span {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ff758f;
+}
+
+/* البطاقات القابلة للقلب */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.flip-card {
+  height: 150px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.flip-front {
+  background: linear-gradient(135deg, #ff4d6d, #a4133c);
+  font-size: 1.2rem;
+}
+
+.flip-back {
+  background: #fff0f3;
+  color: #590d22;
+  transform: rotateY(180deg);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* الأزرار والحركات */
+.action-btn, .music-btn {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+
+.music-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  z-index: 100;
+}
+
+.hidden { display: none; }
+
+.final-msg {
+  margin-top: 20px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffd166;
+}
+
+/* القلوب المتساقطة */
+.heart {
+  position: fixed;
+  top: -20px;
+  color: #ff4d6d;
+  font-size: 18px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
