@@ -232,6 +232,17 @@
       text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
     }
 
+    /* مشغل يوتيوب مخفي للصوت فقط */
+    #yt-player-wrapper {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+
     /* الورد المتطاير */
     .floating-rose {
       position: fixed;
@@ -261,8 +272,12 @@
   <!-- حاوية الورد المتطاير -->
   <div id="roses-container"></div>
 
-  <!-- ملف أغنية ما أعوفك حبيبي -->
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <!-- مشغل يوتيوب المخفي -->
+  <div id="yt-player-wrapper">
+    <div id="youtube-player"></div>
+  </div>
+
+  <!-- زر الأغنية -->
   <button id="music-btn" class="music-btn">🎵 ما أعوفك حبيبي</button>
 
   <!-- شاشة الترحيب وصندوق الهدية -->
@@ -338,14 +353,44 @@
 
   </main>
 
+  <!-- تحميل مكتبة YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const START_DATE = "2026-10-02T00:00:00";
+    const VIDEO_ID = "EvwoZ_2A3ZQ"; // رابط أغنية ما أعوفك - سيف العراقي
 
-    const bgMusic = document.getElementById("bg-music");
-    const musicBtn = document.getElementById("music-btn");
+    let player;
     let isPlaying = false;
+    const musicBtn = document.getElementById("music-btn");
 
-    // فتح صندوق الهدية وتشغيل أغنية ما أعوفك حبيبي تلقائياً
+    // تهيئة مشغل يوتيوب
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("youtube-player", {
+        height: "1",
+        width: "1",
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: VIDEO_ID,
+          playsinline: 1
+        },
+        events: {
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              musicBtn.textContent = "⏸️ إيقاف الأغنية";
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              musicBtn.textContent = "🎵 ما أعوفك حبيبي";
+            }
+          }
+        }
+      });
+    }
+
+    // فتح صندوق الهدية وتشغيل الأغنية تلقائياً
     const giftBox = document.getElementById("gift-box");
     const introSection = document.getElementById("intro-section");
     const mainContent = document.getElementById("main-content");
@@ -354,10 +399,10 @@
       giftBox.classList.add("open");
       burstRoses();
 
-      bgMusic.play().then(() => {
-        isPlaying = true;
-        musicBtn.textContent = "⏸️ إيقاف الأغنية";
-      }).catch(() => {});
+      if (player && typeof player.playVideo === "function") {
+        player.setVolume(100);
+        player.playVideo();
+      }
 
       setTimeout(() => {
         introSection.style.display = "none";
@@ -365,16 +410,13 @@
       }, 850);
     });
 
-    // التحكم اليدوي بالأغنية
+    // التحكم اليدوي بزر الأغنية
     musicBtn.addEventListener("click", () => {
+      if (!player || typeof player.playVideo !== "function") return;
       if (!isPlaying) {
-        bgMusic.play();
-        isPlaying = true;
-        musicBtn.textContent = "⏸️ إيقاف الأغنية";
+        player.playVideo();
       } else {
-        bgMusic.pause();
-        isPlaying = false;
-        musicBtn.textContent = "🎵 ما أعوفك حبيبي";
+        player.pauseVideo();
       }
     });
 
